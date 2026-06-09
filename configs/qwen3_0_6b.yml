@@ -1,0 +1,22 @@
+# Dense base model for Task 2.
+# Uses MaxText's built-in qwen3-0.6b model config from the v0.2.2 source tree.
+
+base_config: base.yml
+
+model_name: qwen3-0.6b
+steps: 50
+dataset_type: synthetic
+
+# Colab-friendly benchmark settings. CLI flags in scripts/run_maxtext_job.py
+# also set run_name, base_output_directory, and metrics_file per backend.
+per_device_batch_size: 1
+max_target_length: 128
+enable_checkpointing: false
+save_checkpoint_on_completion: false
+async_checkpointing: false
+enable_tensorboard: false
+gcs_metrics: false
+log_period: 1
+scan_layers: true
+remat_policy: full
+

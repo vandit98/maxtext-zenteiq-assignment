@@ -1,0 +1,40 @@
+# Dense scaled Qwen config for Task 2.
+# This is a custom Qwen3-shaped model scaled from the 0.6B config to about 1.03B
+# trainable parameters by increasing embedding width, attention heads, and MLP
+# width while keeping the same depth and tokenizer/vocab family.
+
+base_config: base.yml
+
+model_name: default
+steps: 50
+dataset_type: synthetic
+
+decoder_block: qwen3
+base_emb_dim: 1536
+base_num_query_heads: 12
+base_num_kv_heads: 6
+head_dim: 128
+base_mlp_dim: 4608
+base_num_decoder_layers: 28
+vocab_size: 151936
+mlp_activations: ["silu", "linear"]
+normalization_layer_epsilon: 1.0e-6
+rope_max_timescale: 1000000
+use_qk_norm: true
+logits_via_embedding: true
+normalize_embedding_logits: false
+enable_dropout: false
+tokenizer_type: huggingface
+tokenizer_path: Qwen/Qwen3-0.6B
+
+per_device_batch_size: 1
+max_target_length: 128
+enable_checkpointing: false
+save_checkpoint_on_completion: false
+async_checkpointing: false
+enable_tensorboard: false
+gcs_metrics: false
+log_period: 1
+scan_layers: true
+remat_policy: full
+
